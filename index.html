@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoVision - Sorting Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bar-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 400px;
+            gap: 2px;
+        }
+        .bar {
+            width: 20px;
+            transition: height 0.1s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen flex flex-col">
+    <header class="p-6 bg-slate-800 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-teal-400">AlgoVision</h1>
+                <p class="text-sm text-slate-400">Sorting Algorithm Visualizer</p>
+            </div>
+            <div class="flex flex-wrap gap-3 items-center">
+                <button onclick="generateArray()" class="px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded font-semibold transition">New Array</button>
+                <div class="h-6 w-px bg-slate-600 mx-2"></div>
+                <button onclick="startBubbleSort()" class="algo-btn px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded transition">Bubble Sort</button>
+                <button onclick="startSelectionSort()" class="algo-btn px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded transition">Selection Sort</button>
+                <button onclick="startInsertionSort()" class="algo-btn px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded transition">Insertion Sort</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <label class="text-sm text-slate-400">Speed</label>
+                <input type="range" id="speed" min="1" max="100" value="50" class="accent-teal-500">
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div id="visualization" class="bar-container w-full max-w-6xl p-4 bg-slate-800/50 rounded-xl border border-slate-700">
+            <!-- Bars will be generated here -->
+        </div>
+    </main>
+
+    <footer class="p-4 text-center text-slate-500 text-sm">
+        <p>Built for Daily Portfolio Challenge</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
